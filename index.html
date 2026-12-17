@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قطع غيار سيارات — اطلب عبر واتساب</title>
+<meta name="description" content="ابحث عن قطعة غيار سيارتك وأرسل الطلب مباشرة على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">Xpro</span>
+      <span class="brand-sub">قطع غيار</span>
+    </a>
+    <nav class="nav">
+      <a href="#catalog">الكتالوج</a>
+      <a href="#how">كيف أطلب؟</a>
+      <a href="#brands">الماركات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" id="waHeader" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.3 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg>
+      اطلب الآن
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill">بدون تسجيل دخول · بدون دفع مسبق</span>
+        <h1>دوّر على قطعة غيار سيارتك<br><em>وأرسل الطلب على واتساب</em></h1>
+        <p class="lead">
+          اختر الماركة والموديل والقطعة، اكتب رقم الهيكل (VIN) إن كان عندك،
+          وأرسل الطلب. نرجع لك بالسعر والتوفر على واتساب، وتدفع بس لما تأكد الطلب.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-wa" id="waHero" href="#" target="_blank" rel="noopener">اطلب قطعة على واتساب</a>
+          <a class="btn btn-ghost" href="#catalog">تصفّح الكتالوج</a>
+        </div>
+        <ul class="trust">
+          <li>ردّ سريع على واتساب</li>
+          <li>بحث برقم الهيكل VIN</li>
+          <li>دفع عند التأكيد</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="assets/xpro-banner.jpg" alt="واجهة خدمة البحث عن قطع غيار السيارات" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <h2 class="section-title">ابحث عن القطعة</h2>
+      <p class="section-sub">استخدم الفلاتر أو اكتب في البحث، ثم أضف القطع إلى سلة الطلب.</p>
+
+      <div class="filters">
+        <div class="field">
+          <label for="q">بحث</label>
+          <input id="q" type="search" placeholder="اسم القطعة، الماركة، أو رقم القطعة…">
+        </div>
+        <div class="field">
+          <label for="fBrand">الماركة</label>
+          <select id="fBrand"><option value="">كل الماركات</option></select>
+        </div>
+        <div class="field">
+          <label for="fCat">التصنيف</label>
+          <select id="fCat"><option value="">كل التصنيفات</option></select>
+        </div>
+        <div class="field">
+          <label for="fVin">رقم الهيكل VIN</label>
+          <input id="fVin" type="text" placeholder="اختياري" maxlength="17">
+        </div>
+      </div>
+
+      <p class="result-count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>ما لقينا قطع مطابقة. جرّب كلمة أعم، أو أرسل طلبك على واتساب ونساعدك بالبحث.</p>
+    </div>
+  </section>
+
+  <section class="section cart-section" id="cart">
+    <div class="wrap">
+      <h2 class="section-title">سلة الطلب</h2>
+      <p class="section-sub">نراجع القطع، نوضّح السعر والتوفر، وبعدها تدفع.</p>
+      <div class="cart-box">
+        <div id="cartList" class="cart-list"></div>
+        <div class="cart-empty" id="cartEmpty">
+          <p>السلة فاضية. ضف قطعة من الكتالوج وطلع طلبك من هنا.</p>
+          <a class="btn btn-ghost btn-sm" href="#catalog">رجوع للكتالوج</a>
+        </div>
+
+        <form class="cart-form" id="orderForm" hidden>
+          <h3 class="form-title">بيانات الطلب</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cName">الاسم <span class="req">*</span></label>
+              <input id="cName" type="text" required placeholder="اسمك الكامل">
+            </div>
+            <div class="field">
+              <label for="cPhone">الجوال <span class="req">*</span></label>
+              <input id="cPhone" type="tel" required placeholder="05xxxxxxxx" inputmode="tel">
+            </div>
+            <div class="field">
+              <label for="cCar">السيارة</label>
+              <input id="cCar" type="text" placeholder="مثال: تويوتا كورولا 2019">
+            </div>
+            <div class="field">
+              <label for="cVin">رقم الهيكل VIN</label>
+              <input id="cVin" type="text" maxlength="17" placeholder="اختياري">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cNote">ملاحظات</label>
+            <textarea id="cNote" rows="3" placeholder="نوع المكينة، الدفع، أي تفاصيل تساعدنا…"></textarea>
+          </div>
+          <div class="cart-actions">
+            <button type="submit" class="btn btn-wa btn-lg">أرسل الطلب على واتساب</button>
+            <button type="button" class="btn btn-ghost" id="clearCart">تفريغ السلة</button>
+          </div>
+          <p class="fine">بالضغط على الزر يُفتح واتساب وترسل رسالة الطلب من رقمك. ما فيه دفع على الموقع.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how">
+    <div class="wrap">
+      <h2 class="section-title">كيف أطلب؟</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>دوّر على القطعة</h3><p>فلترة بالماركة والتصنيف، أو بحث باسم القطعة أو رقمها.</p></li>
+        <li><span class="n">2</span><h3>أضفها للسلة</h3><p>تقدر تضيف أكثر من قطعة وتعدّل الكمية.</p></li>
+        <li><span class="n">3</span><h3>أرسل البيانات</h3><p>الاسم والجوال والسيارة، ورقم الهيكل إن عندك.</p></li>
+        <li><span class="n">4</span><h3>أكمل على واتساب</h3><p>يُنشأ نص الطلب ويُفتح واتساب جاهزًا للإرسال. تدفع بعد التأكيد.</p></li>
+      </ol>
+      <div class="note">
+        <strong>ملاحظة:</strong> الكتالوج المعروض عيّنة تعريفية. القطع والأرقام والأسعار
+        النهائية تُؤكَّد على واتساب بعد التحقق من رقم الهيكل والتوافق.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="brands">
+    <div class="wrap">
+      <h2 class="section-title">الماركات المدعومة</h2>
+      <p class="section-sub">أرسل ماركة سيارتك ونوفر لك القطعة.</p>
+      <div class="brands" id="brandsList"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="section-title">تواصل معنا</h2>
+        <p class="section-sub">أسرع طريقة: واتساب. أرسل صورة القطعة أو رقمها إن قدرت.</p>
+        <div class="contact-rows">
+          <a class="contact-row" id="waContact" href="#" target="_blank" rel="noopener">
+            <span class="ci">واتساب</span><span id="waText">—</span>
+          </a>
+          <a class="contact-row" id="telContact" href="tel:+96650394875">
+            <span class="ci">اتصال</span><span>‎+966 50 394 875</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <p>جاهز نلاقي لك القطعة؟</p>
+        <a class="btn btn-wa btn-lg" id="waSide" href="#" target="_blank" rel="noopener">افتح واتساب واطلب</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year"></span> قطع غيار سيارات. الأسعار والتوفر تُؤكَّد على واتساب.</p>
+  </div>
+</footer>
+
+<div class="cart-bar" id="cartBar" hidden>
+  <div class="wrap cart-bar-inner">
+    <span class="cart-bar-text"><b id="barCount">0</b> قطعة في السلة</span>
+    <a class="btn btn-wa btn-sm" href="#cart">عرض السلة وإتمام الطلب</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
